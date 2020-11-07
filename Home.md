@@ -5,14 +5,14 @@ ModifiableFloat is a custom class intended to mimic a float with the added benef
 ### Why use a ModifiableFloat
 
 Let's say for example that you want to have two MonoBehaviour A and B affecting the value of a Rigidbody gravityScale which start at 1.  
-A will increase the gravity by 0.5, and B will multiply the gravity by 2. The intended resulting gravity scale would be:
+A will increase the scale by 0.5, and B will multiply the scale by 2. The intended resulting gravityScale would be:
 * if neither A or B is active, 1
 * if A only is active, 1.5
 * if B only is active, 2
 * if both A and B are active, 3
 
-Problem is depending on when you activate and deactivate A and B you may end up with different gravity scale, for example if you were to activate B before A you would end up with a gravityScale of 2.5 (1 * 2 + 0.5) which isn't intended.  
-If you then deactivate B you will end up with a gravity of 1.25 (2.5 / 2), etc.
+Problem is depending on when you activate and deactivate A and B you may end up with different gravityScale, for example if you were to activate B before A you would end up with a gravityScale of 2.5 (1 * 2 + 0.5) which isn't intended.  
+If you then deactivate B you will end up with a gravityScale of 1.25 (2.5 / 2), etc.
 
 
 A modifiable float fixes this issue by considering which component made modifications and in which order they should be applied !  
@@ -38,7 +38,7 @@ and the result will always be correct independently of when you activate and dea
 
 ### Usage
 
-TOWRITE
+[TOWRITE]
 
 ### Known Issues
 
@@ -49,7 +49,7 @@ Won't create a shallow copy of modifiableFloat1 and therefore any change to one 
 If you want to duplicate a ModifiableFloat, you should instead do:  
 `modifiableFloat2 = new ModifiableFloat(modifiableFloat1);`  
 
-* Also, the drawer doesn't work with null value.
+* The drawer doesn't work with null value.
 This has the consequence of making ModifiableFloat unusable in a Serialized Array.
 I will probably fix this later.
 

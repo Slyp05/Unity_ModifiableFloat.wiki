@@ -31,8 +31,32 @@ C.mGravityScale[this] *= 2f;
 
 and the result will always be correct independently of when you activate and deactivate A and B
 
+### Content
 
+* ModifiableFloat.cs which define the class
+* ModifiableFloatDrawer.cs which define a custom drawer to show a ModifiableFloat in the inspector 
 
+### Usage
 
+TOWRITE
+
+### Known Issues
+
+* Contrary to a float, a ModifiableFloat is a class and is therefore a reference type.
+Trying to do:  
+`modifiableFloat2 = modifiableFloat1;`  
+Won't create a shallow copy of modifiableFloat1 and therefore any change to one of the modifiableFloat will affect the other.  
+If you want to duplicate a ModifiableFloat, you should instead do:  
+`modifiableFloat2 = new ModifiableFloat(modifiableFloat1);`  
+
+* Also, the drawer doesn't work with null value.
+This has the consequence of making ModifiableFloat unusable in a Serialized Array.
+I will probably fix this later.
+
+### Author / License
+
+This is all created by Lucas Sarkadi.
+
+It's under a Creative Commons Zero v1.0 Universal licence, meaning it's free to use in any project with no need to ask permission or credits the author.
 
 

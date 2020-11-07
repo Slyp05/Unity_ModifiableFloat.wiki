@@ -19,15 +19,11 @@ A modifiable float fixes this issue by considering which component made modifica
 All you would have to do is in a third component (C) do:  
 `GetComponent<Rigidbody>().gravityScale = mGravityScale;`  
 in A:  
-`// activation:  
-C.mGravityScale[this] += 0.5f;  
-// deactivation:  
---C.mGravityScale[this];`  
+`C.mGravityScale[this] += 0.5f; // activation`  
+`--C.mGravityScale[this] // deactivation`  
 and in B:  
-`// activation:  
-C.mGravityScale[this] *= 2f;  
-// deactivation:  
---C.mGravityScale[this];`   
+`C.mGravityScale[this] *= 2f; // activation`  
+`--C.mGravityScale[this] // deactivation`  
 
 and the result will always be correct independently of when you activate and deactivate A and B
 
